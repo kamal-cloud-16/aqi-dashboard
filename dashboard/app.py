@@ -36,7 +36,7 @@ THEMES = {
     "light": dict(
         BG="#F6F7F9", PANEL="#FFFFFF", GRID="#E6E8EC", AXIS="#D5D9E0", MUTED="#6B7280", TXT="#111827",
         TXT2="#374151", NEUTRAL="#C4C9D2", ACCENT="#257de0", HL=["#257de0", "#f47230", "#00b894"],
-        GOOD="#0F7B3D", BAD="#C2342F", LAND="#EEF0F3",
+        GOOD="#0F7B3D", BAD="#C2342F", LAND="#EEF0F3", SIDEBAR="#EEF0F3",
         CAT={"Good": "#5E9E6E", "Satisfactory": "#A7C46B", "Moderate": "#E2C356", "Poor": "#E39046",
              "Very Poor": "#CC5A4E", "Severe": "#8F3B3B"},
         HEAT=["#FBF3EA", "#F6D3AE", "#EE9E6A", "#D4603C", "#9E2F25", "#5E1A16"],
@@ -45,7 +45,7 @@ THEMES = {
     "dark": dict(
         BG="#0F1115", PANEL="#16191F", GRID="#262A33", AXIS="#323844", MUTED="#8B93A1", TXT="#E8EAED",
         TXT2="#C3C8D0", NEUTRAL="#3C424D", ACCENT="#338ced", HL=["#338ced", "#e76624", "#00a888"],
-        GOOD="#3FB950", BAD="#F47067", LAND="#1C2027",
+        GOOD="#3FB950", BAD="#F47067", LAND="#1C2027", SIDEBAR="#13161B",
         CAT={"Good": "#4E8C5D", "Satisfactory": "#8FAE58", "Moderate": "#C9AB45", "Poor": "#CF7F3B",
              "Very Poor": "#BF5045", "Severe": "#8E3A3A"},
         HEAT=["#1E2228", "#4A3426", "#874A2C", "#C2602F", "#E8854F", "#FFC19A"],
@@ -77,7 +77,10 @@ html, body, [class*="css"], .stMarkdown, button, input, textarea {{font-family: 
 .block-container {{padding: 3.6rem 2.2rem 3rem 2.2rem; max-width: 1480px;}}
 header[data-testid="stHeader"] {{background: {BG}E6; backdrop-filter: blur(6px);}}
 footer, [data-testid="stAppDeployButton"], [data-testid="stDecoration"] {{display: none !important;}}
-section[data-testid="stSidebar"] {{border-right: 1px solid {GRID};}}
+section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div {{background: {T["SIDEBAR"]} !important; border-right: 1px solid {GRID};}}
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p, section[data-testid="stSidebar"] small,
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{color: {TXT2};}}
+section[data-testid="stSidebar"] [data-baseweb="tag"] span, section[data-testid="stSidebar"] [data-baseweb="tag"] {{color: #fff !important;}}
 section[data-testid="stSidebar"] label p {{font-size: .78rem; color: {MUTED}; font-weight: 500;}}
 
 /* header */

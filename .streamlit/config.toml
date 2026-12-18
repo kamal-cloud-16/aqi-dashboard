@@ -7,12 +7,22 @@ secondaryBackgroundColor = "#16191F"
 textColor = "#E8EAED"
 font = "sans-serif"
 
+[theme.dark.sidebar]
+backgroundColor = "#13161B"
+secondaryBackgroundColor = "#1C2027"
+textColor = "#E8EAED"
+
 [theme.light]
 primaryColor = "#257de0"
 backgroundColor = "#F6F7F9"
 secondaryBackgroundColor = "#EEF0F3"
 textColor = "#111827"
 font = "sans-serif"
+
+[theme.light.sidebar]
+backgroundColor = "#EEF0F3"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#111827"
 
 [server]
 headless = true
