@@ -52,10 +52,47 @@ THEMES = {
         SEQ=["#1A2230", "#173B66", "#1b64be", "#519ced", "#B6D5F8"],
         DIV=["#519ced", "#1F4E86", "#383838", "#8C3A36", "#F47067"]),
 }
+# Streamlit does not rerun the script when a viewer switches theme in ⋮ → Settings (GitHub #11920),
+# so the charts and custom CSS would keep the old colours. This tiny watcher reads the text colour
+# Streamlit applies to the app (never overridden by our CSS), and when the theme flips it sends the
+# new mode to Python, which triggers a rerun with the right palette.
+_THEME_JS = """
+export default function(component) {
+  const { setTriggerValue } = component;
+  const detect = () => {
+    const app = document.querySelector('.stApp');
+    if (!app) return null;
+    const m = getComputedStyle(app).color.match(/\\d+(\\.\\d+)?/g);
+    if (!m) return null;
+    const [r, g, b] = m.map(Number);
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 128 ? 'dark' : 'light';
+  };
+  const check = () => {
+    const mode = detect();
+    if (mode && mode !== window.__aqiThemeSent) {
+      window.__aqiThemeSent = mode;
+      setTriggerValue('mode', mode);
+    }
+  };
+  check();
+  const id = setInterval(check, 400);
+  return () => clearInterval(id);
+}
+"""
+MODE = None
 try:
-    MODE = "light" if st.context.theme.type == "light" else "dark"
-except Exception:  # noqa: BLE001  (bare mode / older Streamlit)
-    MODE = "dark"
+    _probe = st.components.v2.component("aqi_theme_watch", html="<span></span>", js=_THEME_JS)
+    _res = _probe(key="aqi_theme_watch", on_mode_change=lambda: None)
+    if getattr(_res, "mode", None) in ("light", "dark"):
+        st.session_state["aqi_mode"] = _res.mode
+    MODE = st.session_state.get("aqi_mode")
+except Exception:  # noqa: BLE001  (older Streamlit without components v2)
+    pass
+if MODE is None:
+    try:
+        MODE = "light" if st.context.theme.type == "light" else "dark"
+    except Exception:  # noqa: BLE001  (bare mode)
+        MODE = "dark"
 T = THEMES[MODE]
 BG, PANEL, GRID, AXIS, MUTED, TXT, TXT2 = T["BG"], T["PANEL"], T["GRID"], T["AXIS"], T["MUTED"], T["TXT"], T["TXT2"]
 NEUTRAL, ACCENT, HL, CAT_COL = T["NEUTRAL"], T["ACCENT"], T["HL"], T["CAT"]
@@ -76,6 +113,7 @@ html, body, [class*="css"], .stMarkdown, button, input, textarea {{font-family: 
 .stApp {{background: {BG};}}
 .block-container {{padding: 3.6rem 2.2rem 3rem 2.2rem; max-width: 1480px;}}
 header[data-testid="stHeader"] {{background: {BG}E6; backdrop-filter: blur(6px);}}
+.st-key-aqi_theme_watch {{display: none !important;}}
 footer, [data-testid="stAppDeployButton"], [data-testid="stDecoration"] {{display: none !important;}}
 section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div {{background: {T["SIDEBAR"]} !important; border-right: 1px solid {GRID};}}
 section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p, section[data-testid="stSidebar"] small,
