@@ -1,0 +1,11 @@
+City,overlap_days,kaggle_avg,cpcb_avg,mean_abs_diff
+Mumbai,728,107.0,100.5,9.4
+Kolkata,746,141.3,133.3,11.9
+Jaipur,1056,134.9,128.5,12.2
+Hyderabad,1819,108.0,97.0,17.6
+Bengaluru,1832,94.0,78.3,21.2
+Lucknow,1766,217.4,204.4,23.3
+Chennai,1790,112.5,97.1,23.7
+Patna,1196,232.3,211.9,28.2
+Delhi,1856,255.1,225.4,37.4
+Ahmedabad,1149,360.3,143.5,219.7

@@ -1,0 +1,24 @@
+# No base theme set -> each viewer gets light or dark according to their device setting,
+# and can switch in the ⋮ menu → Settings → Theme.
+[theme.dark]
+primaryColor = "#F29C33"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#121A2B"
+textColor = "#E6EAF2"
+font = "sans-serif"
+
+[theme.light]
+primaryColor = "#E0702A"
+backgroundColor = "#F4F6FB"
+secondaryBackgroundColor = "#EAEFF7"
+textColor = "#0F172A"
+font = "sans-serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
